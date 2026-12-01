@@ -1,0 +1,79 @@
+This is Hypershot.
+It turns a screenshot into a code change.
+
+Here's how it works.
+I take a screenshot of anything on my screen.
+I say what I want to change.
+Hypershot hands it to my own coding agent,
+and the agent edits the real project.
+
+Each change gets its own card.
+I can run a few at once.
+When I like the result, I commit and push.
+
+Let me show you.
+
+This is a small coffee shop site.
+It lives in a GitHub repo on my Mac.
+Let's change it without opening a code editor.
+
+[add project]
+
+I point Hypershot at the folder.
+It's already a GitHub repo,
+so Hypershot knows the branch.
+
+[pick Claude Code]
+
+Hypershot doesn't bring its own AI.
+It uses the coding agent I already have.
+Claude Code here.
+But Codex, Gemini, or any agent CLI works too.
+
+Now I just point at what I want to change.
+
+[screenshot the button]
+"Make this button dark green with rounded pill corners"
+
+That's it.
+A card shows up,
+and my agent edits the real code.
+
+[wait for the reload]
+
+No code editor.
+I took a screenshot
+and said what to change.
+
+I don't have to wait.
+I can keep going.
+
+[screenshot the headline]
+"Change the headline to Coffee worth waking up for."
+
+[screenshot the menu cards]
+"Add a card: Matcha Latte, Whisked to order, 6 dollars."
+
+[screenshot the whole page]
+"Make the whole page dark."
+
+Three changes,
+running at the same time.
+Each one is its own card.
+
+[wait for the reload]
+
+I like it.
+Let's ship it on a new branch.
+
+[new branch: demo-redesign]
+[Commit All]
+
+Every card becomes a real Git commit,
+with a message written for me.
+
+[push]
+[open GitHub]
+
+Screenshot, prompt, commit, push.
+That's Hypershot.
