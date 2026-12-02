@@ -32,6 +32,7 @@ a { color: inherit; text-decoration: none; }
 .nav { display: flex; justify-content: space-between; align-items: center; }
 .logo { font-weight: 700; font-size: 20px; }
 .links { display: flex; gap: 24px; color: var(--muted); }
+.links .contact { color: green; }
 
 .hero {
   display: grid;
@@ -49,7 +50,7 @@ a { color: inherit; text-decoration: none; }
   display: inline-block;
   padding: 14px 24px;
   border-radius: 999px;
-  background: darkgreen;
+  background: var(--accent);
   color: #fff;
   font-weight: 600;
 }
