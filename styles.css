@@ -69,7 +69,7 @@ a { color: inherit; text-decoration: none; }
 }
 .card h2 { margin: 0 0 8px; font-size: 20px; }
 .card p { margin: 0 0 16px; color: var(--muted); }
-.price { font-weight: 700; color: var(--accent); }
+.price { font-weight: 700; color: green; }
 .card:hover::after {
   content: "Add to order →";
   display: block;
