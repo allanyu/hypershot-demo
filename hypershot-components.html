@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Ember Coffee — Components</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Page layout only. Components use styles.css. */
+    html, body { overflow-x: hidden; }
+    .sg { padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+    .sg-comp { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .sg-name { font: 600 12px/1.3 var(--font); color: var(--text); }
+    .sg-name small { font-weight: 400; color: var(--muted); }
+    .sg-states { display: flex; flex-wrap: wrap; gap: 12px; min-width: 0; }
+    .sg-state { display: flex; flex-direction: column; gap: 3px; flex: 1 1 200px; min-width: 0; max-width: 100%; }
+    .sg-state.wide { flex-basis: 100%; }
+    .sg-label { font: 10px/1.2 var(--font); color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .sg-box {
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      min-width: 0;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+    /* Reset page-width wrappers so a component fits its box. */
+    .sg-box > .nav, .sg-box > .hero, .sg-box > .footer { max-width: none; margin: 0; }
+
+    /* Fixed states (copies of the real :hover / :focus looks). */
+    .card.is-hover::after {
+      content: "Add to order →";
+      display: block;
+      margin-top: 16px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      text-align: center;
+    }
+    .is-focus { outline: 2px auto -webkit-focus-ring-color; outline-offset: 1px; }
+  </style>
+</head>
+<body>
+<main class="sg">
+
+  <section class="sg-comp">
+    <div class="sg-name">Nav bar <small>· 1 use</small></div>
+    <div class="sg-states">
+      <div class="sg-state wide">
+        <div class="sg-label">Default</div>
+        <div class="sg-box">
+          <nav class="nav">
+            <a class="logo" href="#">Ember</a>
+            <div class="links">
+              <a href="#">Menu</a>
+              <a href="#">Visit</a>
+              <a class="contact" href="#">Contact</a>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sg-comp">
+    <div class="sg-name">Logo <small>· 1 use</small></div>
+    <div class="sg-states">
+      <div class="sg-state">
+        <div class="sg-label">Default</div>
+        <div class="sg-box"><a class="logo" href="#">Ember</a></div>
+      </div>
+      <div class="sg-state">
+        <div class="sg-label">Focus</div>
+        <div class="sg-box"><a class="logo is-focus" href="#">Ember</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sg-comp">
+    <div class="sg-name">Nav link <small>· 2 uses</small></div>
+    <div class="sg-states">
+      <div class="sg-state">
+        <div class="sg-label">Default</div>
+        <div class="sg-box"><div class="links"><a href="#">Menu</a></div></div>
+      </div>
+      <div class="sg-state">
+        <div class="sg-label">Focus</div>
+        <div class="sg-box"><div class="links"><a class="is-focus" href="#">Menu</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sg-comp">
+    <div class="sg-name">Nav link, contact <small>· 1 use</small></div>
+    <div class="sg-states">
+      <div class="sg-state">
+        <div class="sg-label">Default</div>
+        <div class="sg-box"><div class="links"><a class="contact" href="#">Contact</a></div></div>
+      </div>
+      <div class="sg-state">
+        <div class="sg-label">Focus</div>
+        <div class="sg-box"><div class="links"><a class="contact is-focus" href="#">Contact</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sg-comp">
+    <div class="sg-name">Button <small>· 1 use</small></div>
+    <div class="sg-states">
+      <div class="sg-state">
+        <div class="sg-label">Default</div>
+        <div class="sg-box"><a class="button" href="#">See the menu</a></div>
+      </div>
+      <div class="sg-state">
+        <div class="sg-label">Focus</div>
+        <div class="sg-box"><a class="button is-focus" href="#">See the menu</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sg-comp">
+    <div class="sg-name">Hero <small>· 1 use</small></div>
+    <div class="sg-states">
+      <div class="sg-state wide">
+        <div class="sg-label">Default</div>
+        <div class="sg-box">
+          <header class="hero">
+            <div>
+              <h1>Ember Coffee Roasters</h1>
+              <p>Fresh beans, slow mornings, and a seat by the window.</p>
+              <a class="button" href="#">See the menu</a>
+            </div>
+            <img src="cup.svg" alt="A cup of coffee">
+          </header>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sg-comp">
+    <div class="sg-name">Menu card <small>· 6 uses</small></div>
+    <div class="sg-states">
+      <div class="sg-state">
+        <div class="sg-label">Default</div>
+        <div class="sg-box">
+          <article class="card">
+            <h2>Latte</h2>
+            <p>Dark, sweet, and short. A double shot of our house espresso under a soft layer of steamed milk and a thin cap of foam.</p>
+            <span class="price">$6</span>
+          </article>
+        </div>
+      </div>
+      <div class="sg-state">
+        <div class="sg-label">Hover</div>
+        <div class="sg-box">
+          <article class="card is-hover">
+            <h2>Latte</h2>
+            <p>Dark, sweet, and short. A double shot of our house espresso under a soft layer of steamed milk and a thin cap of foam.</p>
+            <span class="price">$6</span>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sg-comp">
+    <div class="sg-name">Price <small>· 6 uses</small></div>
+    <div class="sg-states">
+      <div class="sg-state">
+        <div class="sg-label">Default</div>
+        <div class="sg-box"><span class="price">$6</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sg-comp">
+    <div class="sg-name">Footer <small>· 1 use</small></div>
+    <div class="sg-states">
+      <div class="sg-state wide">
+        <div class="sg-label">Default</div>
+        <div class="sg-box">
+          <footer class="footer">
+            <p>12 Orchard Street, New York · Open daily 7 to 4</p>
+          </footer>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

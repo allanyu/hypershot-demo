@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Ember Coffee: sizes (QA page)</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* QA page for the Breakpoints tool: the size row is 640 px wide at all widths, so it sticks out on a phone. */
+    .sizes { display: flex; gap: 24px; min-width: 640px; margin: 24px; }
+    .sizes div { flex: 1; padding: 24px; border-radius: 12px; background: #fff; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="logo" href="index.html">Ember</a>
+  </nav>
+  <section class="sizes">
+    <div><h2>Small</h2><p>8 oz</p></div>
+    <div><h2>Medium</h2><p>12 oz</p></div>
+    <div><h2>Large</h2><p>16 oz</p></div>
+  </section>
+</body>
+</html>
