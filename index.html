@@ -58,8 +58,30 @@
     </article>
   </section>
 
+  <!-- Preview states: index.html?state=loading|error|empty -->
+  <section class="status status-error" role="alert">
+    <article class="card">
+      <h2>We could not load the menu</h2>
+      <p>Check your connection, then try again.</p>
+      <a class="button" href="index.html">Try again</a>
+    </article>
+  </section>
+  <section class="status status-empty">
+    <article class="card">
+      <h2>No drinks on the menu yet</h2>
+      <p>Our baristas are working on it. Check back soon.</p>
+    </article>
+  </section>
+
   <footer id="visit" class="footer">
     <p>12 Orchard Street, New York · Open daily 7 to 4</p>
   </footer>
+  <script>
+    const state = new URLSearchParams(location.search).get("state");
+    if (["loading", "error", "empty"].includes(state)) {
+      document.body.dataset.state = state;
+      if (state === "loading") document.getElementById("menu").setAttribute("aria-busy", "true");
+    }
+  </script>
 </body>
 </html>
